@@ -1,0 +1,41 @@
+---
+title: "Examen ffdd"
+author: "Yassmine Ahaitaf"
+date: "`r Sys.Date()`"
+output: html_document
+github: https://github.com/YassmineAhaitaf/Examem_ffdd.git
+---
+
+# Carga de paquetes
+```{r setup, include=FALSE}
+library(tidyverse)
+library(jsonlite)
+library(tidyjson)
+```
+
+# Importación de datos
+## Pacientes
+
+```{r }
+pacientes <- fromJSON("INPUT/pacientes.json", simplifyVector = FALSE)
+
+
+```
+
+```{r}
+pacientes%>%
+  gather_object() %>%
+  json_types() %>%
+  count(name, type)
+pacientes <-  spread_all(pacientes)
+```
+
+Hay 40 pacientes, ingreso tiene forma anidada incluye servicio y dias_estancia.
+## Analíticas
+```{r}
+analiticas<- read_delim("INPUT/analiticas.csv", delim=";")
+str(analiticas)
+```
+No hay valores NA
+
+# Pregunta 3: Unión de tablas
