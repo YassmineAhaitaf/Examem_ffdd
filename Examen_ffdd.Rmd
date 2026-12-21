@@ -37,6 +37,7 @@ Hay 40 pacientes, ingreso tiene forma anidada incluye servicio y dias_estancia. 
 ```{r}
 analiticas<- read_delim("INPUT/analiticas.csv", delim=";")
 analiticas <- rename(analiticas, id_paciente= paciente_id)
+
 str(analiticas)
 ```
 
@@ -67,5 +68,16 @@ Número de filas: 74
 1.  Los dos resultados tienen número de filas distintas porque left_join conserva todas las filas de la tabla de la izquierda, mientras que inner_join() conserva las filas donde la clave de unión coincide en ambas tablas. 
 2. El número de filas es mayor que el número de pacientes, porque hay paciente que aparecen más de una vez en analiticas. del paciente 01 a 37 todos aparecen dos vece por ir a dos visitas.
 3.Sí porque no existen en el archivo pacientes.
+
+#Visualización
+```{r}
+datos_grafico<- unionConLeft %>%
+  pivot_longer(cols=c("colesterol","glucosa", "hemoglobina"), names_to = "variables", values_to="valor_ana")
+  
+grafico <- datos_grafico%>%
+  ggplot(aes(x=sexo, y= valor, colour= variablees))+ geom_boxplot()++ facet_wrap(~ c("colesterol","glucosa","hemoglobina"))+
+  labs(x= "Sexo", y= "Valor de la analitica", colour= "Servicio de ingreso")
+```
+
 
 
