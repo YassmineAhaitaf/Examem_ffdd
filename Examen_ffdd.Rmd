@@ -7,6 +7,7 @@ github: https://github.com/YassmineAhaitaf/Examem_ffdd.git
 ---
 
 # Carga de paquetes
+
 ```{r setup, include=FALSE}
 library(tidyverse)
 library(jsonlite)
@@ -14,6 +15,7 @@ library(tidyjson)
 ```
 
 # Importación de datos
+
 ## Pacientes
 
 ```{r }
@@ -30,12 +32,40 @@ pacientes%>%
 pacientes <-  spread_all(pacientes)
 ```
 
-Hay 40 pacientes, ingreso tiene forma anidada incluye servicio y dias_estancia.
-## Analíticas
+Hay 40 pacientes, ingreso tiene forma anidada incluye servicio y dias_estancia. \## Analíticas
+
 ```{r}
 analiticas<- read_delim("INPUT/analiticas.csv", delim=";")
+analiticas <- rename(analiticas, id_paciente= paciente_id)
 str(analiticas)
 ```
+
 No hay valores NA
 
 # Pregunta 3: Unión de tablas
+
+## Unión con left_join():
+
+```{r}
+unionConLeft<- pacientes%>%
+  left_join(analiticas, by="id_paciente")
+str(unionConLeft)
+```
+
+Número de filas:77 \## Union con inner_join()
+
+```{r}
+unionConInner<- pacientes%>%
+  inner_join(analiticas, by="id_paciente")
+str(unionConLeft)
+```
+
+Número de filas: 74
+
+## 3.2
+
+1.  Los dos resultados tienen número de filas distintas porque left_join conserva todas las filas de la tabla de la izquierda, mientras que inner_join() conserva las filas donde la clave de unión coincide en ambas tablas. 
+2. El número de filas es mayor que el número de pacientes, porque hay paciente que aparecen más de una vez en analiticas. del paciente 01 a 37 todos aparecen dos vece por ir a dos visitas.
+3.Sí porque no existen en el archivo pacientes.
+
+
